@@ -1,0 +1,402 @@
+{
+	"name": "Parallax Marquee",
+	"slug": "parallax-marquee",
+	"version": 1,
+	"description": "A horizontally-scrolling strip of image cards at different depths. Each card has its own depth, vertical offset, and speed multiplier \u2014 closer cards scroll faster, distant ones drift past slowly, creating a layered 3D parallax read.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"marquee",
+		"parallax",
+		"carousel",
+		"3d",
+		"cards"
+	],
+	"category": "Typography",
+	"featured": true,
+	"dateCreated": 1780617600000,
+	"poster": "/images/heroes/parallax-marquee.png",
+	"install": {
+		"package": "@crazygl/hero-parallax-marquee"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1200,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": false,
+		"usesWebGL": false,
+		"usesThree": false,
+		"pointerTracking": false,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": true,
+		"supportsTransparency": true,
+		"interactive": false,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"none"
+		],
+		"interactivity": "none"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "PARALLAX",
+						"description": "Wordmark shown above the marquee."
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A layered ribbon of cards drifts past at different depths.",
+						"description": "Optional supporting line."
+					},
+					{
+						"id": "card1Image",
+						"label": "Card 1 image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature1.avif",
+						"description": "First card image."
+					},
+					{
+						"id": "card1Depth",
+						"label": "Card 1 depth",
+						"type": "slider",
+						"default": 0,
+						"min": -800,
+						"max": 800,
+						"step": 10,
+						"unit": "px",
+						"description": "Distance from the camera. 0 = at the camera plane; positive = behind (smaller, slower); negative = in front (larger, faster)."
+					},
+					{
+						"id": "card1Y",
+						"label": "Card 1 Y offset",
+						"type": "slider",
+						"default": 0,
+						"min": -200,
+						"max": 200,
+						"step": 5,
+						"unit": "px",
+						"description": "Vertical offset."
+					},
+					{
+						"id": "card1Speed",
+						"label": "Card 1 speed mult",
+						"type": "slider",
+						"default": 1,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05,
+						"description": "Per-card speed multiplier."
+					},
+					{
+						"id": "card2Image",
+						"label": "Card 2 image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature2.avif",
+						"description": "Second card image."
+					},
+					{
+						"id": "card2Depth",
+						"label": "Card 2 depth",
+						"type": "slider",
+						"default": 200,
+						"min": -800,
+						"max": 800,
+						"step": 10,
+						"unit": "px"
+					},
+					{
+						"id": "card2Y",
+						"label": "Card 2 Y offset",
+						"type": "slider",
+						"default": -30,
+						"min": -200,
+						"max": 200,
+						"step": 5,
+						"unit": "px"
+					},
+					{
+						"id": "card2Speed",
+						"label": "Card 2 speed mult",
+						"type": "slider",
+						"default": 0.75,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "card3Image",
+						"label": "Card 3 image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature3.avif",
+						"description": "Third card image."
+					},
+					{
+						"id": "card3Depth",
+						"label": "Card 3 depth",
+						"type": "slider",
+						"default": -150,
+						"min": -800,
+						"max": 800,
+						"step": 10,
+						"unit": "px"
+					},
+					{
+						"id": "card3Y",
+						"label": "Card 3 Y offset",
+						"type": "slider",
+						"default": 40,
+						"min": -200,
+						"max": 200,
+						"step": 5,
+						"unit": "px"
+					},
+					{
+						"id": "card3Speed",
+						"label": "Card 3 speed mult",
+						"type": "slider",
+						"default": 1.3,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "card4Image",
+						"label": "Card 4 image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature4.avif",
+						"description": "Fourth card image."
+					},
+					{
+						"id": "card4Depth",
+						"label": "Card 4 depth",
+						"type": "slider",
+						"default": 100,
+						"min": -800,
+						"max": 800,
+						"step": 10,
+						"unit": "px"
+					},
+					{
+						"id": "card4Y",
+						"label": "Card 4 Y offset",
+						"type": "slider",
+						"default": -10,
+						"min": -200,
+						"max": 200,
+						"step": 5,
+						"unit": "px"
+					},
+					{
+						"id": "card4Speed",
+						"label": "Card 4 speed mult",
+						"type": "slider",
+						"default": 0.9,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "card5Image",
+						"label": "Card 5 image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature5.avif",
+						"description": "Fifth card image."
+					},
+					{
+						"id": "card5Depth",
+						"label": "Card 5 depth",
+						"type": "slider",
+						"default": -100,
+						"min": -800,
+						"max": 800,
+						"step": 10,
+						"unit": "px"
+					},
+					{
+						"id": "card5Y",
+						"label": "Card 5 Y offset",
+						"type": "slider",
+						"default": 20,
+						"min": -200,
+						"max": 200,
+						"step": 5,
+						"unit": "px"
+					},
+					{
+						"id": "card5Speed",
+						"label": "Card 5 speed mult",
+						"type": "slider",
+						"default": 1.15,
+						"min": 0.1,
+						"max": 3,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Marquee",
+				"fields": [
+					{
+						"id": "baseSpeed",
+						"label": "Base speed",
+						"type": "slider",
+						"default": 60,
+						"min": 5,
+						"max": 300,
+						"step": 1,
+						"unit": "px/s",
+						"description": "Pixels per second the strip drifts."
+					},
+					{
+						"id": "cardWidth",
+						"label": "Card width",
+						"type": "slider",
+						"default": 240,
+						"min": 120,
+						"max": 480,
+						"step": 5,
+						"unit": "px",
+						"description": "Card width."
+					},
+					{
+						"id": "cardHeight",
+						"label": "Card height",
+						"type": "slider",
+						"default": 320,
+						"min": 160,
+						"max": 600,
+						"step": 5,
+						"unit": "px",
+						"description": "Card height."
+					},
+					{
+						"id": "gap",
+						"label": "Card gap",
+						"type": "slider",
+						"default": 80,
+						"min": 0,
+						"max": 240,
+						"step": 5,
+						"unit": "px",
+						"description": "Horizontal gap between cards."
+					},
+					{
+						"id": "perspective",
+						"label": "Perspective",
+						"type": "slider",
+						"default": 1200,
+						"min": 400,
+						"max": 3000,
+						"step": 50,
+						"unit": "px",
+						"description": "CSS perspective value \u2014 smaller exaggerates the 3D effect."
+					},
+					{
+						"id": "maxRotation",
+						"label": "Max card rotation",
+						"type": "slider",
+						"default": 6,
+						"min": 0,
+						"max": 30,
+						"step": 0.5,
+						"unit": "\u00b0",
+						"description": "Subtle rotation of each card to break uniformity."
+					}
+				]
+			},
+			{
+				"label": "Style",
+				"fields": [
+					{
+						"id": "borderRadius",
+						"label": "Border radius",
+						"type": "slider",
+						"default": 10,
+						"min": 0,
+						"max": 40,
+						"step": 1,
+						"unit": "px",
+						"description": "Card corner radius."
+					},
+					{
+						"id": "bgColor",
+						"label": "Background colour",
+						"type": "color",
+						"default": "#e8e6e1",
+						"description": "Backdrop colour behind the marquee."
+					},
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Drop the backdrop colour."
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "textColor",
+						"label": "Heading colour",
+						"type": "color",
+						"default": "#1c1a16",
+						"description": "Wordmark colour."
+					},
+					{
+						"id": "fontSize",
+						"label": "Heading size",
+						"type": "slider",
+						"default": 96,
+						"min": 28,
+						"max": 200,
+						"step": 1,
+						"unit": "px",
+						"description": "Wordmark font size."
+					},
+					{
+						"id": "letterSpacing",
+						"label": "Letter spacing",
+						"type": "slider",
+						"default": -0.02,
+						"min": -0.05,
+						"max": 0.2,
+						"step": 0.005,
+						"unit": "em",
+						"description": "Tracking."
+					},
+					{
+						"id": "headingFontFamily",
+						"label": "Heading font",
+						"type": "font",
+						"default": "Inter",
+						"description": "Family."
+					},
+					{
+						"id": "headingFontWeight",
+						"label": "Heading weight",
+						"type": "slider",
+						"default": 900,
+						"min": 100,
+						"max": 900,
+						"step": 100,
+						"description": "Weight."
+					}
+				]
+			}
+		]
+	}
+}
